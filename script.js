@@ -9,15 +9,15 @@ const CONFIG = {
 
   /* ---- IMAGEN DEL PERSONAJE ----
      Déjalo vacío ("") para usar la patata dibujada incluida en la web.
-     Para usar tu propia imagen, sube el archivo a la carpeta images/
-     y escribe su ruta, por ejemplo: "images/papa.png".
+     Para usar tu propia imagen, sube el archivo junto a index.html
+     y escribe su ruta, por ejemplo: "papa.webp".
      Lo ideal es un PNG o WebP con fondo transparente. */
-  heroImage: "",
+  heroImage: "papa.webp",
 
   /* ---- DATOS DEL TOKEN ---- */
   ticker: "$PAPA",
   blockchain: "",        // Ejemplo: "Solana", "Ethereum", "Base"... Vacío = "To be announced"
-  contractAddress: "",   // Pega aquí la dirección OFICIAL cuando exista. Vacío = no se muestra nada.
+  contractAddress: "DaLdQQ3yc22uZTXaNcw3TXzxBBuCVuvwx53QrS8ypump",   // Dirección oficial (la del enlace de Pump.fun)
 
   /* ---- BOTÓN BUY PAPA ----
      El botón solo se activa si se cumplen las TRES condiciones:
@@ -25,8 +25,8 @@ const CONFIG = {
        2) contractAddress tiene la dirección real
        3) buyUrl tiene el enlace real de compra (exchange / DEX)
      Si falta cualquiera, el botón sigue desactivado. */
-  tokenLive: false,      // Cámbialo a true SOLO cuando el token esté oficialmente disponible
-  buyUrl: "",            // Enlace de compra, por ejemplo el de tu DEX con el token ya cargado
+  tokenLive: true,       // true = token disponible. Ponlo en false para volver a desactivar los botones de compra
+  buyUrl: "https://pump.fun/coin/DaLdQQ3yc22uZTXaNcw3TXzxBBuCVuvwx53QrS8ypump",   // Enlace oficial de compra en Pump.fun
 
   /* ---- REDES SOCIALES ----
      Pon la URL completa de cada red. Si dejas una vacía, el icono se
@@ -60,9 +60,13 @@ function setupHeroImage() {
   img.alt = "PAPA, a potato dressed as the Pope";
   // Si la imagen falla al cargar, volvemos a mostrar la patata SVG
   const original = box.innerHTML;
-  img.onerror = () => { box.innerHTML = original; };
+  img.onerror = () => {
+    box.innerHTML = original;
+    box.parentElement.classList.remove("has-image");
+  };
   box.innerHTML = "";
   box.appendChild(img);
+  box.parentElement.classList.add("has-image"); // escenario cuadrado para la moneda
 }
 
 /* ---------- Redes sociales ---------- */
@@ -127,6 +131,14 @@ function setupToken() {
     buyBtn.removeAttribute("aria-disabled");
     buyBtn.removeAttribute("tabindex");
     buyNote.textContent = "Always check that the contract matches the one shown above.";
+
+    // Botón BUY PAPA de la portada: mismo enlace, misma pestaña nueva y rel seguro
+    const heroBuy = document.getElementById("hero-buy");
+    if (heroBuy) {
+      heroBuy.href = CONFIG.buyUrl;
+      heroBuy.target = "_blank";
+      heroBuy.rel = "noopener noreferrer";
+    }
   }
 }
 
