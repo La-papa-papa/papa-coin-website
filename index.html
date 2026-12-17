@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============================================================
+       SEO / PREVIEW  ·  Cambia aquí el título y la descripción
+       que se ven en Google y al compartir el enlace.
+       ============================================================ -->
+  <title>PAPA COIN · In PAPA We Trust</title>
+  <meta name="description" content="PAPA COIN: the potato dressed as the Pope. A meme project for the faithful.">
+  <meta property="og:title" content="PAPA COIN · In PAPA We Trust">
+  <meta property="og:description" content="The potato dressed as the Pope. A meme project for the faithful.">
+  <!-- Imagen al compartir en redes (cuando tengas una, pon aquí su URL completa): -->
+  <!-- <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/images/share.png"> -->
+  <meta name="theme-color" content="#120b07">
+
+  <!-- Favicon: una patata en SVG embebido. Sustitúyelo por tu archivo si quieres. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120b07'/%3E%3Cellipse cx='32' cy='38' rx='18' ry='15' fill='%23c9975b'/%3E%3Cpath d='M16 30 L32 6 L48 30 Z' fill='%23f6efe0' stroke='%23d9a93a' stroke-width='3'/%3E%3C/svg%3E">
+
+  <!-- Fuentes gratuitas de Google Fonts. Si prefieres no depender de Google,
+       borra estas 3 líneas: la web usará tipografías del sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Rozha+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       CABECERA / MENÚ
+       ============================================================ -->
+  <header class="site-header">
+    <a href="#home" class="logo" aria-label="PAPA COIN, back to top">
+      <!-- LOGO: texto por defecto. Para usar una imagen, sustituye el contenido
+           de este enlace por: <img src="images/logo.png" alt="PAPA COIN"> -->
+      <span class="logo-papa">PAPA</span><span class="logo-coin">COIN</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#story">Our Story</a>
+      <a href="#buy">Buy PAPA</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         1. HOME
+         ============================================================ -->
+    <section id="home" class="hero">
+      <div class="hero-stage">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="glow" aria-hidden="true"></div>
+
+        <!-- PERSONAJE.
+             Ahora mismo es una patata-Papa dibujada en SVG (no necesita archivos).
+             Para usar TU imagen: pon el archivo en la carpeta images/ y escribe su
+             ruta en script.js → CONFIG.heroImage (por ejemplo "images/papa.png"). -->
+        <div id="hero-character" class="hero-character">
+          <svg viewBox="0 0 400 520" role="img" aria-label="PAPA, a potato dressed as the Pope">
+            <!-- Báculo dorado -->
+            <rect x="326" y="150" width="9" height="370" rx="4" fill="#d9a93a"/>
+            <rect x="306" y="168" width="49" height="9" rx="4" fill="#d9a93a"/>
+            <rect x="326" y="128" width="9" height="50" rx="4" fill="#d9a93a"/>
+            <rect x="311" y="140" width="39" height="9" rx="4" fill="#d9a93a"/>
+            <!-- Túnica blanca -->
+            <path d="M40 520 C40 405 105 338 200 330 C295 338 360 405 360 520 Z" fill="#f6efe0"/>
+            <path d="M40 520 C40 405 105 338 200 330" fill="none" stroke="#e4d8bd" stroke-width="3"/>
+            <!-- Estola dorada -->
+            <path d="M158 336 L176 520 H224 L242 336 Z" fill="#d9a93a"/>
+            <path d="M200 375 v50 M180 395 h40" stroke="#f6efe0" stroke-width="7" stroke-linecap="round"/>
+            <!-- Cabeza de patata -->
+            <path d="M200 118 C292 112 332 190 324 252 C316 312 262 348 200 348 C134 348 80 316 77 252 C73 186 114 124 200 118 Z" fill="#c9975b"/>
+            <ellipse cx="135" cy="205" rx="30" ry="16" fill="#dbb07a" opacity=".55" transform="rotate(-25 135 205)"/>
+            <ellipse cx="270" cy="300" rx="9" ry="6" fill="#a87740"/>
+            <ellipse cx="118" cy="290" rx="7" ry="5" fill="#a87740"/>
+            <ellipse cx="292" cy="228" rx="6" ry="4" fill="#a87740"/>
+            <ellipse cx="205" cy="322" rx="6" ry="4" fill="#a87740"/>
+            <!-- Mitra -->
+            <path d="M104 168 C112 108 156 48 200 18 C244 48 288 108 296 168 C250 148 150 148 104 168 Z" fill="#f6efe0" stroke="#e4d8bd" stroke-width="3"/>
+            <path d="M200 30 V152" stroke="#d9a93a" stroke-width="14"/>
+            <path d="M100 168 C150 146 250 146 300 168 L296 190 C250 168 150 168 104 190 Z" fill="#d9a93a"/>
+            <path d="M200 10 v30 M188 22 h24" stroke="#d9a93a" stroke-width="7" stroke-linecap="round"/>
+            <!-- Cara -->
+            <ellipse cx="150" cy="238" rx="17" ry="21" fill="#fffaf0"/>
+            <ellipse cx="250" cy="238" rx="17" ry="21" fill="#fffaf0"/>
+            <circle cx="154" cy="243" r="9" fill="#1c1009"/>
+            <circle cx="254" cy="243" r="9" fill="#1c1009"/>
+            <circle cx="158" cy="239" r="3" fill="#fffaf0"/>
+            <circle cx="258" cy="239" r="3" fill="#fffaf0"/>
+            <path d="M128 207 Q150 194 172 205 M228 205 Q250 194 272 207" fill="none" stroke="#6d4a26" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="124" cy="282" rx="16" ry="9" fill="#d98b6b" opacity=".5"/>
+            <ellipse cx="276" cy="282" rx="16" ry="9" fill="#d98b6b" opacity=".5"/>
+            <path d="M166 288 Q200 316 234 288" fill="none" stroke="#3b2210" stroke-width="6" stroke-linecap="round"/>
+            <!-- Manos -->
+            <circle cx="330" cy="425" r="26" fill="#c9975b"/>
+            <circle cx="72" cy="395" r="24" fill="#c9975b"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="hero-title">IN PAPA<br>WE TRUST</h1>
+
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#story">Our Story</a>
+        <a class="btn btn-outline" href="#buy">Buy PAPA</a>
+      </div>
+
+      <!-- Redes sociales: se generan solas desde script.js → CONFIG.socials -->
+      <ul id="social-links" class="socials" aria-label="Social media"></ul>
+    </section>
+
+
+    <!-- ============================================================
+         2. OUR STORY
+         Edita los textos libremente. Para añadir un capítulo, copia un
+         bloque <article class="chapter"> entero y pégalo debajo.
+         ============================================================ -->
+    <section id="story" class="section story">
+      <div class="section-inner">
+        <h2 class="section-title">Our Story</h2>
+        <p class="section-lead">
+          <!-- TEXTO INTRODUCTORIO -->
+          Every faith begins with a humble beginning. Ours began underground.
+        </p>
+
+        <div class="chapters">
+
+          <article class="chapter">
+            <p class="chapter-mark">Chapter I</p>
+            <h3>A potato in the dark</h3>
+            <p>
+              <!-- EDITA: capítulo 1 -->
+              Once upon a time, deep in the soil, there lived a potato who dreamed of something bigger
+              than being mashed. Nobody noticed him. Nobody believed in him. Nobody even knew his name.
+            </p>
+          </article>
+
+          <article class="chapter">
+            <p class="chapter-mark">Chapter II</p>
+            <h3>The tall hat appears</h3>
+            <p>
+              <!-- EDITA: capítulo 2 -->
+              One morning, a golden mitre fell from the sky and landed right on his head. It fit
+              perfectly. The potato looked at his reflection in a puddle and whispered:
+              "I was born for this."
+            </p>
+          </article>
+
+          <article class="chapter">
+            <p class="chapter-mark">Chapter III</p>
+            <h3>Habemus PAPA</h3>
+            <p>
+              <!-- EDITA: capítulo 3 -->
+              White smoke rose from the field. The crowd gathered. A single voice shouted
+              "Habemus PAPA!" and the whole internet answered. The potato had become a legend.
+            </p>
+          </article>
+
+          <article class="chapter">
+            <p class="chapter-mark">Chapter IV</p>
+            <h3>The faithful gather</h3>
+            <p>
+              <!-- EDITA: capítulo 4 -->
+              Today PAPA blesses everyone who believes in memes, in good vibes and in a little
+              nonsense. The congregation is growing. There is room for you in the front row.
+            </p>
+          </article>
+
+        </div>
+
+        <blockquote class="verdict">
+          <!-- EDITA: frase final de la historia -->
+          Be humble. Be golden. Be PAPA.
+        </blockquote>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         3. BUY PAPA
+         Los datos del token (blockchain, ticker, contrato) y el botón
+         de compra se configuran en script.js → CONFIG.
+         No hace falta tocar este HTML para lanzar el token.
+         ============================================================ -->
+    <section id="buy" class="section buy">
+      <div class="section-inner">
+        <h2 class="section-title">Buy PAPA</h2>
+        <p class="section-lead">
+          <!-- TEXTO INTRODUCTORIO -->
+          The faithful are preparing. Here is everything you will need on launch day.
+        </p>
+
+        <div class="buy-grid">
+
+          <!-- Datos del token -->
+          <div class="token-card">
+            <h3>Token details</h3>
+            <dl class="token-facts">
+              <div>
+                <dt>Blockchain</dt>
+                <dd id="token-chain">To be announced</dd>
+              </div>
+              <div>
+                <dt>Ticker</dt>
+                <dd id="token-ticker">$PAPA</dd>
+              </div>
+              <div class="contract-row">
+                <dt>Contract address</dt>
+                <dd>
+                  <code id="token-contract">Will be published at launch</code>
+                  <button id="copy-contract" class="btn-copy" type="button" disabled>Copy</button>
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Botón de compra: desactivado hasta que CONFIG.tokenLive = true
+                 y existan contrato y enlace de compra en script.js -->
+            <a id="buy-button" class="btn btn-gold btn-disabled" href="#buy" aria-disabled="true" tabindex="-1">
+              Coming soon
+            </a>
+            <p id="buy-note" class="buy-note">
+              The buy button unlocks when PAPA is officially available.
+            </p>
+          </div>
+
+          <!-- Cómo comprar. EDITA los pasos cuando conozcas la blockchain y el exchange. -->
+          <div class="steps-card">
+            <h3>How to buy</h3>
+            <ol class="steps">
+              <li>
+                <strong>Create a wallet</strong>
+                <span>Install a wallet compatible with the blockchain announced at launch.</span>
+              </li>
+              <li>
+                <strong>Get some funds</strong>
+                <span>Add the network's native coin to your wallet to pay for the swap and fees.</span>
+              </li>
+              <li>
+                <strong>Open the exchange</strong>
+                <span>Use only the link published on this website. Beware of fake links.</span>
+              </li>
+              <li>
+                <strong>Paste the contract</strong>
+                <span>Copy the official contract address from this page and swap for PAPA.</span>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+
+        <p class="warning">
+          Never trust a contract address that does not appear on this page.
+          PAPA is a meme token made for fun, with no intrinsic value or promise of returns.
+          This is not financial advice. Only spend what you can afford to lose.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="logo-papa">PAPA</span><span class="logo-coin">COIN</span>
+    <p>IN PAPA WE TRUST</p>
+    <!-- EDITA el texto legal a tu gusto -->
+    <p class="footer-small">© <span id="year">2026</span> PAPA COIN. A meme project. Not financial advice.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

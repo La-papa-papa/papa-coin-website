@@ -1,0 +1,261 @@
+/* ==========================================================
+   PAPA COIN · style.css
+   Para cambiar colores o fuentes, edita solo las variables
+   de este bloque :root. El resto de la web las usa.
+   ========================================================== */
+:root {
+  /* COLORES */
+  --bg:        #120b07;   /* fondo principal (marrón casi negro) */
+  --bg-soft:   #1b110b;   /* fondo de las secciones alternas */
+  --card:      #231710;   /* fondo de tarjetas */
+  --gold:      #d9a93a;   /* dorado principal */
+  --gold-soft: #f0d27a;   /* dorado claro */
+  --cream:     #f6efe0;   /* blanco cálido */
+  --muted:     #b9a88f;   /* texto secundario */
+  --line:      rgba(217, 169, 58, .28);
+
+  /* TIPOGRAFÍAS (las dos vienen de Google Fonts, con alternativa del sistema) */
+  --font-display: "Rozha One", Georgia, "Times New Roman", serif;
+  --font-body:    "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ANCHO MÁXIMO DEL CONTENIDO */
+  --max: 1080px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+
+/* ---------- Logo ---------- */
+.logo { text-decoration: none; display: inline-flex; align-items: baseline; gap: .35em; }
+.logo img { height: 40px; width: auto; }
+.logo-papa, .logo-coin { font-family: var(--font-display); letter-spacing: .04em; }
+.logo-papa { color: var(--gold); }
+.logo-coin { color: var(--cream); }
+
+/* ---------- Cabecera ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(16px, 4vw, 40px);
+  background: linear-gradient(to bottom, rgba(18, 11, 7, .92), rgba(18, 11, 7, 0));
+  backdrop-filter: blur(6px);
+}
+.site-header .logo { font-size: 1.5rem; }
+.site-nav { display: flex; gap: clamp(14px, 3vw, 32px); }
+.site-nav a {
+  text-decoration: none; font-weight: 500; color: var(--cream);
+  padding: 6px 2px; border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { border-color: var(--gold); }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block; text-decoration: none; text-align: center;
+  font-family: var(--font-body); font-weight: 700; font-size: 1.05rem;
+  padding: 15px 34px; border-radius: 999px; border: 2px solid var(--gold);
+  cursor: pointer; transition: background .2s, color .2s, transform .2s;
+}
+.btn-gold { background: var(--gold); color: #1a0f08; }
+.btn-gold:hover { background: var(--gold-soft); border-color: var(--gold-soft); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--gold-soft); }
+.btn-outline:hover { background: var(--gold); color: #1a0f08; transform: translateY(-2px); }
+
+/* Botón de compra desactivado */
+.btn-disabled, .btn-disabled:hover {
+  background: transparent; color: var(--muted); border-color: rgba(185, 168, 143, .4);
+  border-style: dashed; cursor: not-allowed; transform: none; pointer-events: none;
+}
+
+/* ==========================================================
+   1. HOME
+   ========================================================== */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 92px 20px 48px;
+  overflow: hidden;
+}
+
+/* Escenario del personaje: halo + brillo + patata */
+.hero-stage {
+  position: relative;
+  width: min(86vw, 52vh, 460px);
+  aspect-ratio: 400 / 520;
+  margin-bottom: clamp(8px, 2vh, 24px);
+}
+.hero-character { position: relative; z-index: 2; width: 100%; height: 100%; }
+.hero-character svg, .hero-character img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .55)); }
+
+.glow {
+  position: absolute; z-index: 0; left: 50%; top: 46%;
+  width: 190%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(217, 169, 58, .34) 0%, rgba(217, 169, 58, .08) 36%, transparent 62%);
+}
+
+/* Rayos dorados que giran despacio: el único movimiento de la página */
+.halo {
+  position: absolute; z-index: 1; left: 50%; top: 46%;
+  width: 210%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(240, 210, 122, .2) 0deg 5deg, transparent 5deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 52%);
+          mask-image: radial-gradient(circle, #000 0%, transparent 52%);
+  animation: spin 90s linear infinite;
+}
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.hero-title {
+  position: relative; z-index: 3; margin: 0;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(3rem, 11vw, 8.5rem); line-height: .95; letter-spacing: .02em;
+  color: var(--cream);
+  text-shadow: 0 4px 0 rgba(217, 169, 58, .35);
+}
+.hero-actions {
+  position: relative; z-index: 3;
+  display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+  margin-top: clamp(20px, 4vh, 36px);
+}
+
+/* Redes sociales */
+.socials {
+  position: relative; z-index: 3;
+  list-style: none; margin: clamp(20px, 4vh, 34px) 0 0; padding: 0;
+  display: flex; gap: 14px; justify-content: center;
+}
+.socials a {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border: 1.5px solid var(--line); border-radius: 50%; color: var(--gold-soft);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.socials a:hover { background: var(--gold); color: #1a0f08; border-color: var(--gold); }
+.socials a.is-pending { opacity: .55; }
+.socials svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* ==========================================================
+   SECCIONES (Our Story / Buy PAPA)
+   ========================================================== */
+.section { padding: clamp(72px, 12vw, 140px) 20px; }
+.section-inner { max-width: var(--max); margin: 0 auto; }
+.section-title {
+  margin: 0 0 12px; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(2.8rem, 9vw, 6rem); line-height: 1; color: var(--gold);
+}
+.section-lead { margin: 0 0 clamp(36px, 6vw, 64px); max-width: 34em; font-size: 1.2rem; color: var(--muted); }
+
+/* ---------- Our Story ---------- */
+.story { background: var(--bg-soft); border-top: 1px solid var(--line); }
+
+.chapters { position: relative; padding-left: clamp(22px, 4vw, 44px); }
+.chapters::before {            /* hilo dorado que une los capítulos */
+  content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px;
+  background: linear-gradient(to bottom, var(--gold), rgba(217, 169, 58, .1));
+  border-radius: 3px;
+}
+.chapter { position: relative; margin-bottom: clamp(36px, 6vw, 60px); max-width: 40em; }
+.chapter::before {             /* punto dorado de cada capítulo */
+  content: ""; position: absolute; left: calc(-1 * clamp(22px, 4vw, 44px) - 6px); top: 10px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--bg-soft); border: 3px solid var(--gold);
+}
+.chapter-mark { margin: 0; color: var(--gold-soft); font-weight: 700; font-size: .95rem; }
+.chapter h3 {
+  margin: 2px 0 8px; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.1;
+}
+.chapter p:last-child { margin: 0; color: #dccfb8; }
+
+.verdict {
+  margin: clamp(20px, 5vw, 56px) 0 0; padding: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem); line-height: 1.1; color: var(--gold-soft);
+}
+
+/* ---------- Buy PAPA ---------- */
+.buy { border-top: 1px solid var(--line); }
+.buy-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+.token-card, .steps-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; padding: clamp(22px, 4vw, 36px);
+}
+.token-card h3, .steps-card h3 {
+  margin: 0 0 18px; font-family: var(--font-display); font-weight: 400;
+  font-size: 1.8rem; color: var(--gold-soft);
+}
+
+.token-facts { margin: 0 0 26px; }
+.token-facts > div { padding: 12px 0; border-bottom: 1px solid rgba(217, 169, 58, .16); }
+.token-facts dt { font-size: .9rem; color: var(--muted); }
+.token-facts dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 700; }
+.contract-row dd { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.contract-row code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .95rem; font-weight: 500; word-break: break-all; color: var(--cream);
+}
+.btn-copy {
+  font: inherit; font-size: .9rem; font-weight: 700; padding: 6px 16px; border-radius: 999px;
+  background: transparent; color: var(--gold-soft); border: 1.5px solid var(--gold); cursor: pointer;
+}
+.btn-copy:hover:not(:disabled) { background: var(--gold); color: #1a0f08; }
+.btn-copy:disabled { opacity: .4; cursor: not-allowed; }
+
+.token-card .btn { width: 100%; }
+.buy-note { margin: 12px 0 0; font-size: .92rem; color: var(--muted); text-align: center; }
+
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li {
+  position: relative; display: flex; flex-direction: column;
+  padding: 0 0 22px 56px; counter-increment: step;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--gold); color: #1a0f08;
+  font-family: var(--font-display); font-size: 1.1rem;
+}
+.steps li:last-child { padding-bottom: 0; }
+.steps strong { font-size: 1.15rem; }
+.steps span { color: var(--muted); }
+
+.warning {
+  margin: 30px 0 0; padding: 16px 20px; max-width: 50em;
+  border-left: 3px solid var(--gold); background: rgba(217, 169, 58, .07);
+  color: #dccfb8; font-size: .95rem; border-radius: 0 12px 12px 0;
+}
+
+/* ---------- Pie ---------- */
+.site-footer {
+  padding: 56px 20px 40px; text-align: center; border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+.site-footer .logo-papa, .site-footer .logo-coin { font-size: 2rem; }
+.site-footer p { margin: 10px 0 0; font-family: var(--font-display); color: var(--gold-soft); letter-spacing: .06em; }
+.site-footer .footer-small { font-family: var(--font-body); letter-spacing: 0; font-size: .85rem; color: var(--muted); }
+
+/* ==========================================================
+   ORDENADOR
+   ========================================================== */
+@media (min-width: 860px) {
+  .buy-grid { grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .hero { padding-top: 84px; }
+}
+
+/* Respeta a quien desactiva las animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .halo { animation: none; }
+  .btn { transition: none; }
+}
