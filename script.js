@@ -8,34 +8,44 @@
 const CONFIG = {
 
   /* ---- IMAGEN DEL PERSONAJE ----
-     Déjalo vacío ("") para usar la patata dibujada incluida en la web.
-     Para usar tu propia imagen, sube el archivo junto a index.html
-     y escribe su ruta, por ejemplo: "papa.webp".
-     Lo ideal es un PNG o WebP con fondo transparente. */
+     Archivo de la portada (debe estar junto a index.html).
+     Déjalo vacío ("") para usar la patata dibujada incluida en la web. */
   heroImage: "papa.webp",
 
   /* ---- DATOS DEL TOKEN ---- */
-  ticker: "$PAPA",
-  blockchain: "",        // Ejemplo: "Solana", "Ethereum", "Base"... Vacío = "To be announced"
-  contractAddress: "DaLdQQ3yc22uZTXaNcw3TXzxBBuCVuvwx53QrS8ypump",   // Dirección oficial (la del enlace de Pump.fun)
+  tokenName: "PAPA COIN",
+  ticker: "PAPA",
+  blockchain: "Solana",
 
-  /* ---- BOTÓN BUY PAPA ----
-     El botón solo se activa si se cumplen las TRES condiciones:
-       1) tokenLive es true
-       2) contractAddress tiene la dirección real
-       3) buyUrl tiene el enlace real de compra (exchange / DEX)
-     Si falta cualquiera, el botón sigue desactivado. */
-  tokenLive: true,       // true = token disponible. Ponlo en false para volver a desactivar los botones de compra
-  buyUrl: "https://pump.fun/coin/DaLdQQ3yc22uZTXaNcw3TXzxBBuCVuvwx53QrS8ypump",   // Enlace oficial de compra en Pump.fun
+  /* ---- ESTADO DEL LANZAMIENTO ----
+     tokenLive: false  →  MODO PRE-LAUNCH (el que pide tu brief):
+        · aparece "PAPA IS NOT LIVE YET." y la sección de estado del lanzamiento
+        · el contrato NO se muestra y el botón de compra queda desactivado
+     tokenLive: true   →  MODO LANZADO: se muestra el contrato, se activa
+        el botón BUY PAPA (portada y sección Buy PAPA) y se ocultan los avisos
+        de pre-lanzamiento. Para que se active necesita también contractAddress
+        y buyUrl rellenos. OJO: al lanzar, reescribe también las respuestas
+        de la FAQ en index.html, que hoy dicen que PAPA no ha salido. */
+  tokenLive: false,
+
+  contractAddress: "DaLdQQ3yc22uZTXaNcw3TXzxBBuCVuvwx53QrS8ypump",   // Solo se muestra cuando tokenLive es true
+  buyUrl: "https://pump.fun/coin/DaLdQQ3yc22uZTXaNcw3TXzxBBuCVuvwx53QrS8ypump",   // Solo se usa cuando tokenLive es true
+
+  /* ---- TOKENOMICS ----
+     No inventes cifras: déjalas como están hasta que sean oficiales. */
+  tokenomics: {
+    totalSupply: "COMING SOON",
+    liquidity:   "COMING SOON",
+    buyTax:      "TO BE ANNOUNCED",
+    sellTax:     "TO BE ANNOUNCED"
+  },
 
   /* ---- REDES SOCIALES ----
-     Pon la URL completa de cada red. Si dejas una vacía, el icono se
-     muestra apagado y no lleva a ningún sitio.
-     Para ocultar una red, bórrala de esta lista (y de SOCIAL_ICONS no hace falta). */
+     Solo X y Telegram. Se usan en la portada, la sección Community, la FAQ
+     y el pie de página. Para ocultar una, bórrala de esta lista. */
   socials: [
-    { name: "X",         url: "", icon: "x" },         // https://x.com/tu_usuario
-    { name: "Telegram",  url: "", icon: "telegram" },  // https://t.me/tu_comunidad
-    { name: "Instagram", url: "", icon: "instagram" } // https://instagram.com/tu_usuario
+    { name: "X",        url: "https://x.com/LaPapaCoin",                icon: "x" },
+    { name: "Telegram", url: "https://t.me/+I9l34ByfGe44MWFk",          icon: "telegram" }
   ]
 };
 
@@ -44,12 +54,21 @@ const CONFIG = {
    A partir de aquí, el código que hace funcionar la web.
    ========================================================== */
 
-// Iconos de redes (SVG de 24x24). Puedes añadir más con la misma estructura.
+// Iconos de redes (SVG de 24x24).
 const SOCIAL_ICONS = {
   x: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
-  telegram: "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z",
-  instagram: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+  telegram: "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
 };
+
+// ¿Está el token realmente disponible? Necesita las tres cosas a la vez.
+const IS_LIVE = CONFIG.tokenLive
+  && CONFIG.contractAddress.trim() !== ""
+  && CONFIG.buyUrl.trim() !== "";
+
+/* ---------- Estado de la web (pre-launch / live) ---------- */
+function setupState() {
+  document.body.dataset.state = IS_LIVE ? "live" : "prelaunch";
+}
 
 /* ---------- Imagen del personaje ---------- */
 function setupHeroImage() {
@@ -70,76 +89,128 @@ function setupHeroImage() {
 }
 
 /* ---------- Redes sociales ---------- */
+function socialUrl(name) {
+  const s = CONFIG.socials.find((x) => x.name === name);
+  return s ? s.url.trim() : "";
+}
+
 function setupSocials() {
-  const list = document.getElementById("social-links");
-  CONFIG.socials.forEach((s) => {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    const hasUrl = s.url.trim() !== "";
-    a.setAttribute("aria-label", s.name);
-    if (hasUrl) {
-      a.href = s.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-    } else {
-      a.href = "#home";
-      a.classList.add("is-pending");
-      a.title = s.name + " (link coming soon)";
-    }
-    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (SOCIAL_ICONS[s.icon] || "") + '"/></svg>';
-    li.appendChild(a);
-    list.appendChild(li);
+  // Listas de iconos (portada y pie de página)
+  document.querySelectorAll("[data-socials]").forEach((list) => {
+    CONFIG.socials.forEach((s) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.setAttribute("aria-label", s.name);
+      if (s.url.trim()) {
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      } else {
+        a.href = "#home";
+        a.classList.add("is-pending");
+        a.title = s.name + " (link coming soon)";
+      }
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (SOCIAL_ICONS[s.icon] || "") + '"/></svg>';
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  });
+
+  // Enlaces de texto y botones marcados con data-social="X" / "Telegram"
+  document.querySelectorAll("[data-social]").forEach((a) => {
+    const url = socialUrl(a.dataset.social);
+    if (!url) return; // sin URL: se queda como marcador, sin inventar enlaces
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
   });
 }
 
-/* ---------- Datos del token y botón de compra ---------- */
+/* ---------- Tokenomics, contrato y botones de compra ---------- */
 function setupToken() {
-  document.getElementById("token-ticker").textContent = CONFIG.ticker;
-  if (CONFIG.blockchain) {
-    document.getElementById("token-chain").textContent = CONFIG.blockchain;
-  }
+  // Rellena los datos de la tabla de tokenomics
+  const values = Object.assign({}, CONFIG.tokenomics, {
+    tokenName: CONFIG.tokenName,
+    ticker: CONFIG.ticker,
+    blockchain: CONFIG.blockchain
+  });
+  document.querySelectorAll("[data-field]").forEach((el) => {
+    const v = values[el.dataset.field];
+    if (v) el.textContent = v;
+  });
 
+  const address = CONFIG.contractAddress.trim();
   const contractEl = document.getElementById("token-contract");
   const copyBtn = document.getElementById("copy-contract");
-  const address = CONFIG.contractAddress.trim();
-
-  if (address) {
-    contractEl.textContent = address;
-    copyBtn.disabled = false;
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(address);
-        copyBtn.textContent = "Copied!";
-      } catch (e) {
-        copyBtn.textContent = "Copy failed";
-      }
-      setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
-    });
-  }
-
-  // El botón solo se activa con las tres condiciones a la vez.
   const buyBtn = document.getElementById("buy-button");
   const buyNote = document.getElementById("buy-note");
-  const canBuy = CONFIG.tokenLive && address !== "" && CONFIG.buyUrl.trim() !== "";
+  const heroBuy = document.getElementById("hero-buy");
 
-  if (canBuy) {
-    buyBtn.href = CONFIG.buyUrl;
-    buyBtn.target = "_blank";
-    buyBtn.rel = "noopener noreferrer";
-    buyBtn.textContent = "Buy PAPA";
-    buyBtn.classList.remove("btn-disabled");
-    buyBtn.removeAttribute("aria-disabled");
-    buyBtn.removeAttribute("tabindex");
-    buyNote.textContent = "Always check that the contract matches the one shown above.";
+  // Mientras no esté lanzado: no se muestra contrato ni hay enlaces de compra.
+  if (!IS_LIVE) return;
 
-    // Botón BUY PAPA de la portada: mismo enlace, misma pestaña nueva y rel seguro
-    const heroBuy = document.getElementById("hero-buy");
-    if (heroBuy) {
-      heroBuy.href = CONFIG.buyUrl;
-      heroBuy.target = "_blank";
-      heroBuy.rel = "noopener noreferrer";
+  contractEl.textContent = address;
+  copyBtn.disabled = false;
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      copyBtn.textContent = "Copied!";
+    } catch (e) {
+      copyBtn.textContent = "Copy failed";
     }
+    setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
+  });
+
+  // Botones BUY PAPA: misma URL, pestaña nueva y enlace seguro
+  [buyBtn, heroBuy].forEach((btn) => {
+    if (!btn) return;
+    btn.href = CONFIG.buyUrl;
+    btn.target = "_blank";
+    btn.rel = "noopener noreferrer";
+  });
+  buyBtn.textContent = "Buy PAPA";
+  buyBtn.classList.remove("btn-disabled");
+  buyBtn.removeAttribute("aria-disabled");
+  buyBtn.removeAttribute("tabindex");
+  buyNote.textContent = "Always check that the contract matches the one shown in Tokenomics.";
+}
+
+/* ---------- FAQ (acordeón) ---------- */
+function setupFaq() {
+  const items = document.querySelectorAll(".faq-item");
+  items.forEach((item) => {
+    const btn = item.querySelector(".faq-q");
+    btn.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("open");
+      // Solo una pregunta abierta a la vez
+      items.forEach((other) => {
+        other.classList.remove("open");
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+}
+
+/* ---------- Animaciones suaves al hacer scroll ---------- */
+function setupReveal() {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("in"));
+    return;
   }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  els.forEach((el) => io.observe(el));
 }
 
 /* ---------- Año del pie de página ---------- */
@@ -147,7 +218,10 @@ function setupFooterYear() {
   document.getElementById("year").textContent = new Date().getFullYear();
 }
 
+setupState();
 setupHeroImage();
 setupSocials();
 setupToken();
+setupFaq();
+setupReveal();
 setupFooterYear();

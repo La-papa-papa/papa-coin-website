@@ -26,8 +26,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Rozha+One&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <!-- Marca que hay JavaScript: las animaciones de scroll solo se activan si existe -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
+<body data-state="prelaunch">
 
   <!-- ============================================================
        CABECERA / MENÚ
@@ -40,7 +42,10 @@
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="#story">Our Story</a>
+      <a href="#tokenomics" class="nav-extra">Tokenomics</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#buy">Buy PAPA</a>
+      <a href="#faq" class="nav-extra">FAQ</a>
     </nav>
   </header>
 
@@ -110,7 +115,7 @@
       </div>
 
       <!-- Redes sociales: se generan solas desde script.js → CONFIG.socials -->
-      <ul id="social-links" class="socials" aria-label="Social media"></ul>
+      <ul class="socials" data-socials aria-label="Social media"></ul>
     </section>
 
 
@@ -181,78 +186,148 @@
 
 
     <!-- ============================================================
-         3. BUY PAPA
-         Los datos del token (blockchain, ticker, contrato) y el botón
-         de compra se configuran en script.js → CONFIG.
-         No hace falta tocar este HTML para lanzar el token.
+         3. TOKENOMICS (pre-lanzamiento)
+         Los valores se cambian en script.js → CONFIG.tokenomics.
+         No hay cifras inventadas: todo está como "COMING SOON".
          ============================================================ -->
-    <section id="buy" class="section buy">
+    <section id="tokenomics" class="section">
       <div class="section-inner">
-        <h2 class="section-title">Buy PAPA</h2>
-        <p class="section-lead">
-          <!-- TEXTO INTRODUCTORIO -->
-          The faithful are preparing. Here is everything you will need on launch day.
-        </p>
+        <div class="title-row reveal">
+          <h2 class="section-title">PAPA Tokenomics</h2>
+          <span class="badge">PRE-LAUNCH</span>
+        </div>
+        <p class="section-lead reveal">The numbers behind the legend are coming soon.</p>
 
-        <div class="buy-grid">
-
-          <!-- Datos del token -->
-          <div class="token-card">
-            <h3>Token details</h3>
-            <dl class="token-facts">
-              <div>
-                <dt>Blockchain</dt>
-                <dd id="token-chain">To be announced</dd>
-              </div>
-              <div>
-                <dt>Ticker</dt>
-                <dd id="token-ticker">$PAPA</dd>
-              </div>
-              <div class="contract-row">
-                <dt>Contract address</dt>
-                <dd>
-                  <code id="token-contract">Will be published at launch</code>
-                  <button id="copy-contract" class="btn-copy" type="button" disabled>Copy</button>
-                </dd>
-              </div>
-            </dl>
-
-            <!-- Botón de compra: desactivado hasta que CONFIG.tokenLive = true
-                 y existan contrato y enlace de compra en script.js -->
-            <a id="buy-button" class="btn btn-gold btn-disabled" href="#buy" aria-disabled="true" tabindex="-1">
-              Coming soon
-            </a>
-            <p id="buy-note" class="buy-note">
-              The buy button unlocks when PAPA is officially available.
-            </p>
+        <dl class="facts">
+          <div class="fact reveal" style="--d:.0s"><dt>Blockchain</dt><dd data-field="blockchain">Solana</dd></div>
+          <div class="fact reveal" style="--d:.05s"><dt>Token Name</dt><dd data-field="tokenName">PAPA COIN</dd></div>
+          <div class="fact reveal" style="--d:.1s"><dt>Ticker</dt><dd data-field="ticker">PAPA</dd></div>
+          <div class="fact pending reveal" style="--d:.15s"><dt>Total Supply</dt><dd data-field="totalSupply">COMING SOON</dd></div>
+          <div class="fact pending wide reveal" style="--d:.2s">
+            <dt>Contract Address</dt>
+            <dd>
+              <code id="token-contract">NOT AVAILABLE YET</code>
+              <button id="copy-contract" class="btn-copy" type="button" data-only="live" disabled>Copy</button>
+            </dd>
           </div>
+          <div class="fact pending reveal" style="--d:.25s"><dt>Liquidity</dt><dd data-field="liquidity">COMING SOON</dd></div>
+          <div class="fact pending reveal" style="--d:.3s"><dt>Buy Tax</dt><dd data-field="buyTax">TO BE ANNOUNCED</dd></div>
+          <div class="fact pending reveal" style="--d:.35s"><dt>Sell Tax</dt><dd data-field="sellTax">TO BE ANNOUNCED</dd></div>
+        </dl>
+      </div>
+    </section>
 
-          <!-- Cómo comprar. EDITA los pasos cuando conozcas la blockchain y el exchange. -->
-          <div class="steps-card">
-            <h3>How to buy</h3>
-            <ol class="steps">
-              <li>
-                <strong>Create a wallet</strong>
-                <span>Install a wallet compatible with the blockchain announced at launch.</span>
-              </li>
-              <li>
-                <strong>Get some funds</strong>
-                <span>Add the network's native coin to your wallet to pay for the swap and fees.</span>
-              </li>
-              <li>
-                <strong>Open the exchange</strong>
-                <span>Use only the link published on this website. Beware of fake links.</span>
-              </li>
-              <li>
-                <strong>Paste the contract</strong>
-                <span>Copy the official contract address from this page and swap for PAPA.</span>
-              </li>
-            </ol>
-          </div>
 
+    <!-- ============================================================
+         4. ROADMAP
+         Son planes futuros, no logros. Para cambiar el estado de una fase,
+         cambia la clase del <span class="status"> (is-progress / is-soon / is-future)
+         y su texto.
+         ============================================================ -->
+    <section id="roadmap" class="section alt">
+      <div class="section-inner">
+        <h2 class="section-title reveal">The PAPA Roadmap</h2>
+        <p class="section-lead reveal">Every revolution has a beginning.</p>
+
+        <div class="phases">
+          <article class="phase reveal" style="--d:.0s">
+            <p class="phase-no">Phase 01</p>
+            <h3>The Birth of PAPA</h3>
+            <span class="status is-progress">In progress</span>
+            <ul>
+              <li>Website development</li>
+              <li>Brand identity</li>
+              <li>Social media launch</li>
+              <li>Community foundations</li>
+            </ul>
+          </article>
+
+          <article class="phase reveal" style="--d:.08s">
+            <p class="phase-no">Phase 02</p>
+            <h3>The Rise of PAPA</h3>
+            <span class="status is-soon">Coming soon</span>
+            <ul>
+              <li>Official token launch</li>
+              <li>Community expansion</li>
+              <li>Marketing campaigns</li>
+              <li>Meme campaigns</li>
+            </ul>
+          </article>
+
+          <article class="phase reveal" style="--d:.16s">
+            <p class="phase-no">Phase 03</p>
+            <h3>The PAPA Takeover</h3>
+            <span class="status is-future">Future plans</span>
+            <ul>
+              <li>Ecosystem expansion</li>
+              <li>Community events</li>
+              <li>Collaborations</li>
+              <li>Brand awareness</li>
+            </ul>
+          </article>
+
+          <article class="phase reveal" style="--d:.24s">
+            <p class="phase-no">Phase 04</p>
+            <h3>Global Domination</h3>
+            <span class="status is-future">Future plans</span>
+            <ul>
+              <li>Global community</li>
+              <li>Partnerships</li>
+              <li>New ecosystem initiatives</li>
+              <li>The PAPA legacy</li>
+            </ul>
+          </article>
         </div>
 
-        <p class="warning">
+        <p class="fineprint reveal">These are future plans, not completed achievements or guaranteed outcomes.</p>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         5. HOW TO BUY PAPA
+         Mientras CONFIG.tokenLive sea false: aviso "NOT LIVE YET" y botón
+         desactivado, sin enlaces de compra. Al activar el lanzamiento en
+         script.js, el aviso desaparece y el botón se activa.
+         ============================================================ -->
+    <section id="buy" class="section">
+      <div class="section-inner">
+        <h2 class="section-title reveal">How to Buy PAPA</h2>
+        <p class="section-lead reveal">Getting ready for the potato revolution.</p>
+
+        <p class="not-live reveal" data-only="prelaunch">PAPA IS NOT LIVE YET.</p>
+
+        <div class="step-cards">
+          <article class="step-card reveal" style="--d:.0s">
+            <p class="step-no">Step 01</p>
+            <h3>Get a wallet</h3>
+            <p>Get a Solana-compatible wallet. Phantom is one available option.</p>
+          </article>
+          <article class="step-card reveal" style="--d:.08s">
+            <p class="step-no">Step 02</p>
+            <h3>Get some SOL</h3>
+            <p>Prepare your wallet with SOL to be ready for the launch.</p>
+          </article>
+          <article class="step-card reveal" style="--d:.16s">
+            <p class="step-no">Step 03</p>
+            <h3>Wait for the launch</h3>
+            <p>PAPA is not available yet. Official launch instructions will be announced soon.</p>
+          </article>
+          <article class="step-card reveal" style="--d:.24s">
+            <p class="step-no">Step 04</p>
+            <h3>Join the revolution</h3>
+            <p>Follow our official channels to receive launch updates.</p>
+          </article>
+        </div>
+
+        <!-- Botón de compra: desactivado hasta que CONFIG.tokenLive = true
+             y existan contrato y enlace de compra en script.js -->
+        <div class="buy-action reveal">
+          <a id="buy-button" class="btn btn-gold btn-disabled" href="#buy" aria-disabled="true" tabindex="-1">Coming soon</a>
+          <p id="buy-note" class="buy-note">The buy button unlocks when PAPA is officially available.</p>
+        </div>
+
+        <p class="warning reveal">
           Never trust a contract address that does not appear on this page.
           PAPA is a meme token made for fun, with no intrinsic value or promise of returns.
           This is not financial advice. Only spend what you can afford to lose.
@@ -260,13 +335,150 @@
       </div>
     </section>
 
+
+    <!-- ============================================================
+         6. LAUNCH STATUS (solo mientras no hay lanzamiento)
+         Sin fecha inventada y sin cuenta atrás.
+         ============================================================ -->
+    <section id="launch" class="section alt launch" data-only="prelaunch">
+      <div class="section-inner">
+        <img class="launch-coin reveal" src="papa.webp" alt="PAPA, the potato dressed as the Pope" width="220" height="220" loading="lazy">
+        <h2 class="section-title reveal">The Countdown to PAPA</h2>
+        <p class="launch-main reveal">THE POTATO REVOLUTION IS COMING.</p>
+        <p class="launch-text reveal">
+          PAPA COIN is currently in pre-launch development. Stay connected and be among the first
+          to know when PAPA officially arrives.
+        </p>
+        <ul class="chips reveal">
+          <li>PRE-LAUNCH</li>
+          <li>COMING SOON</li>
+          <li>OFFICIAL LAUNCH DATE: TO BE ANNOUNCED</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         7. COMMUNITY
+         Los enlaces de X y Telegram se leen de script.js → CONFIG.socials.
+         ============================================================ -->
+    <section id="community" class="section community">
+      <div class="section-inner">
+        <h2 class="section-title reveal">Join the PAPA Movement</h2>
+        <div class="community-text reveal">
+          <p>The revolution starts with the community.</p>
+          <p>Be part of the journey, share the memes and get ready for the arrival of PAPA.</p>
+          <p class="community-closing">The best is yet to come.</p>
+        </div>
+        <div class="hero-actions reveal">
+          <a class="btn btn-gold" data-social="X" href="#community">Follow on X</a>
+          <a class="btn btn-outline" data-social="Telegram" href="#community">Join Telegram</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         8. FAQ
+         Para añadir una pregunta, copia un bloque <div class="faq-item">
+         entero. Las respuestas actuales describen el estado PRE-LAUNCH:
+         cuando lances el token, hay que reescribirlas.
+         ============================================================ -->
+    <section id="faq" class="section alt">
+      <div class="section-inner">
+        <h2 class="section-title reveal">Frequently Asked Questions</h2>
+
+        <div class="faq-list reveal">
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">What is PAPA COIN?</button>
+            <div class="faq-a"><div>
+              <p>PAPA COIN is a meme coin project built around PAPA, a potato dressed as the Pope. It is created for entertainment and community purposes and is currently in pre-launch development.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Has PAPA launched yet?</button>
+            <div class="faq-a"><div>
+              <p>No. PAPA has not launched yet. The project is in pre-launch, there is no published contract address and there is no confirmed launch date.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Can I buy PAPA now?</button>
+            <div class="faq-a"><div>
+              <p>No. PAPA is not available for purchase because it has not launched. Any token, link or address presented as PAPA before the official announcement should not be trusted.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Which blockchain will PAPA use?</button>
+            <div class="faq-a"><div>
+              <p>PAPA is being prepared for the Solana blockchain. While the project is in pre-launch, you can get ready with a Solana-compatible wallet. Phantom is one available option.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Where can I find the contract address?</button>
+            <div class="faq-a"><div>
+              <p>There is no official contract address yet, because PAPA has not launched. When it exists, it will be published on this website and on our official channels. Do not trust any address shared before then.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">When will PAPA launch?</button>
+            <div class="faq-a"><div>
+              <p>The official launch date is to be announced. PAPA is in pre-launch and no date has been confirmed, so any date you may see elsewhere is not official.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Where can I follow PAPA?</button>
+            <div class="faq-a"><div>
+              <p>Follow <a data-social="X" href="#faq">PAPA on X</a> and join the <a data-social="Telegram" href="#faq">Telegram community</a>. They are the only official channels where launch updates will be announced while PAPA is in pre-launch.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Is PAPA an investment?</button>
+            <div class="faq-a"><div>
+              <p>No. PAPA is a meme coin created for entertainment and community purposes, and it is not available for purchase yet. No profits, returns or future value are guaranteed. Cryptocurrency involves significant risks, you could lose everything you put in, so always do your own research.</p>
+            </div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
   <footer class="site-footer">
-    <span class="logo-papa">PAPA</span><span class="logo-coin">COIN</span>
-    <p>IN PAPA WE TRUST</p>
+    <a href="#home" class="logo" aria-label="PAPA COIN, back to top">
+      <span class="logo-papa">PAPA</span><span class="logo-coin">COIN</span>
+    </a>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#story">Our Story</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#buy">Buy PAPA</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <ul class="socials" data-socials aria-label="Social media"></ul>
+
+    <p class="chain">Built for Solana</p>
+
     <!-- EDITA el texto legal a tu gusto -->
-    <p class="footer-small">© <span id="year">2026</span> PAPA COIN. A meme project. Not financial advice.</p>
+    <p class="disclaimer">
+      PAPA COIN is a meme coin project currently in pre-launch development. It is created for
+      entertainment and community purposes. No financial returns or future value are guaranteed.
+      Cryptocurrency involves significant risks. Always do your own research.
+    </p>
+    <p class="footer-small">© <span id="year">2026</span> PAPA COIN. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>
